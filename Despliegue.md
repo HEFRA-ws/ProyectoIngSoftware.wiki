@@ -37,4 +37,3 @@ La aplicación utiliza una sola instancia web y Atlas para datos; no requiere gu
 - [Render: variables de entorno](https://render.com/docs/configure-environment-variables)
 
 La publicación todavía requiere que el titular configure las cuentas y los accesos. No se presenta como desplegado hasta comprobar el resultado.
-

@@ -20,4 +20,3 @@ Escala: probabilidad e impacto de 1 a 3. Exposición = probabilidad por impacto;
 ## Seguimiento
 
 Revisar al comienzo de cada sprint y cuando se produzca un incidente. Registrar en una issue el riesgo materializado, su impacto, acciones y responsable. La aceptación de un riesgo no equivale a declarar que está resuelto.
-

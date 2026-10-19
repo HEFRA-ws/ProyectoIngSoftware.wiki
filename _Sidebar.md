@@ -1,6 +1,8 @@
 ## Vigía SST
 [[Home]]
 [[Arquitectura]]
+[[Correcciones]]
+[[Diagramas]]
 [[Calidad]]
 [[Riesgos]]
 [[Sprints]]
@@ -8,14 +10,14 @@
 ## Diseño
 
 ## Listado HU
-[Historias de Usuario]()
+[Historias de Usuario](Historias-de-usuario)
 
-[User Flow]()
+[User Flow](Flujo-de-usuario)
 
-[Diagrama Clases]()
+[Diagrama Clases](Diagrama-Clases)
 
-[Diagrama Secuencias]()
+[Diagrama Secuencias](Diagrama-Secuencias)
 
-[Diagrama E-R]()
+[Diagrama E-R](Diagrama-ER)
 
-[GCS en PDF]()
+[GCS en PDF](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/GCS.pdf)
