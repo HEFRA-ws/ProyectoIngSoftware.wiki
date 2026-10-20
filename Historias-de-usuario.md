@@ -1,27 +1,15 @@
-# Historias de usuario
-
-Versión 0.2. Se conservan los identificadores HU01-HU12 del primer avance y se añade HU13 para el informe interno independiente. Las historias completas están aquí y en la wiki del nuevo repositorio.
-
-| ID | Historia | Prioridad | Estado |
-| --- | --- | --- | --- |
-| [HU01](HU01) | Iniciar sesión | Alta | Implementada; rendimiento pendiente |
-| [HU02](HU02) | Registrar accidente o incidente | Alta | Implementada |
-| [HU03](HU03) | Registrar personas involucradas | Alta | Implementada |
-| [HU04](HU04) | Adjuntar evidencia al evento | Media | Implementada; antivirus pendiente |
-| [HU05](HU05) | Consultar mis eventos y sus informes | Alta | Parcial: acciones correctivas pendientes |
-| [HU06](HU06) | Verificar el evento y su gravedad | Alta | Implementada |
-| [HU07](HU07) | Investigar accidentes e incidentes | Alta | Parcial: testimonios específicos pendientes |
-| [HU08](HU08) | Asignar acciones correctivas | Alta | Pendiente |
-| [HU09](HU09) | Recibir notificaciones | Media | Pendiente |
-| [HU10](HU10) | Consultar estadísticas filtrables | Media | Parcial: solo resumen básico |
-| [HU11](HU11) | Exportar un informe | Media | Pendiente |
-| [HU12](HU12) | Gestionar usuarios y roles | Alta | Pendiente |
-| [HU13](HU13) | Elaborar y emitir el informe interno del accidente | Alta | Implementada |
-
-## Trazabilidad de la corrección
-
-- Issue #9: separación de eventos y migración de datos.
-- Issue #10: verificación, gravedad e informe independiente.
-- Issue #11: documentación e historias actualizadas.
-
-El resumen básico no completa el tablero avanzado; guardar un informe no completa la exportación PDF.
+# Listado de usuarios
+Historia | Descripción | Prioridad | Criterios de aceptación
+-- | -- | -- | --
+[HU01](HU01) Iniciar sesión | Como Trabajador, quiero iniciar sesión, para acceder de forma segura a las funciones que corresponden a mi rol. | Alta | El sistema valida correo y contraseña. Si los datos son incorrectos, muestra un mensaje claro sin revelar información sensible. Al autenticarse, el usuario ve su panel principal.
+[HU02](HU02) Reportar un accidente o incidente | Como Trabajador, quiero reportar un accidente o incidente, para informar oportunamente un evento ocurrido durante el trabajo. | Alta | El formulario exige tipo de evento, lugar, fecha, hora y descripción. El usuario puede indicar si hubo personas afectadas o testigos. El reporte recibe un código único y estado Reportado.
+[HU03](HU03) Registrar personas involucradas | Como Trabajador, quiero registrar personas involucradas, para identificar a afectados y testigos del evento. | Alta | El reporte diferencia personas afectadas y testigos. Cada persona incluye nombre, identificación y datos de contacto básicos. Un incidente puede registrarse sin persona lesionada.
+[HU04](HU04) Adjuntar evidencia | Como Trabajador, quiero adjuntar evidencia, para respaldar el reporte con fotografías o documentos. | Media | Se aceptan formatos de imagen y PDF definidos por el sistema. El sistema informa si el archivo supera el tamaño permitido. La evidencia queda vinculada al evento correcto.
+[HU05](HU05) Consultar el estado de mis reportes | Como Trabajador, quiero consultar el estado de mis reportes, para conocer el avance de la investigación y las acciones pendientes. | Alta | El trabajador solo puede consultar los reportes permitidos por su rol. Cada caso muestra estado, fechas y acciones correctivas. Los cambios se presentan en una línea de tiempo.
+[HU06](HU06) Clasificar el evento | Como Profesional SST, quiero clasificar el evento, para determinar si corresponde a un accidente o a un incidente. | Alta | Solo un rol SST autorizado puede confirmar la clasificación. La clasificación conserva fecha, responsable y observaciones. El sistema actualiza el estado a En investigación.
+[HU07](HU07) Investigar las causas | Como Profesional SST, quiero investigar las causas, para identificar por qué ocurrió el accidente o incidente. | Alta | La investigación registra causas inmediatas y causas básicas. El profesional puede consultar personas, testimonios y evidencias. La conclusión queda asociada al evento y al investigador responsable.
+[HU08](HU08) Asignar acciones correctivas | Como Profesional SST, quiero asignar acciones correctivas, para evitar que un evento similar vuelva a ocurrir. | Alta | Cada acción incluye descripción, responsable y fecha límite. La acción queda asociada a la investigación correspondiente. El sistema permite registrar evidencia de cumplimiento.
+[HU09](HU09) Recibir notificaciones | Como Usuario, quiero recibir notificaciones, para conocer cambios importantes sin revisar manualmente cada caso. | Media | Se genera una notificación al reportar, clasificar, asignar acciones y cerrar. El usuario puede marcarla como leída. El mensaje incluye un acceso directo al evento correspondiente.
+[HU10](HU10) Consultar un tablero estadístico | Como Profesional SST, quiero consultar un tablero estadístico, para identificar tendencias de accidentalidad e incidentes. | Media | El tablero separa accidentes e incidentes por área, fecha y estado. Los filtros actualizan los resultados mostrados. Los totales coinciden con los eventos almacenados.
+[HU11](HU11) Exportar el informe de investigación | Como Profesional SST, quiero exportar el informe de investigación, para compartir causas, evidencias y acciones con la empresa. | Media | El usuario selecciona un evento o un periodo. El informe incluye datos del evento, personas, investigación y acciones. El archivo se genera en PDF con fecha de emisión.
+[HU12](HU12) Gestionar usuarios y roles | Como Administrador, quiero gestionar usuarios y roles, para controlar quién puede acceder a cada función. | Alta | Puede crear, editar, activar y desactivar usuarios. Los permisos se aplican según el rol asignado. Las acciones administrativas quedan registradas para auditoría.
