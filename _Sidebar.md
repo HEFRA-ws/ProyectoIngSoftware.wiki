@@ -23,3 +23,7 @@
 
 ## Requerimientos
 [Requerimientos no funcionales](https://github.com/HEFRA-ws/ProyectoIngSoftware/wiki/Requerimientos-no-funcionales)
+
+
+## Herramientas
+[Tecnologias](https://github.com/HEFRA-ws/ProyectoIngSoftware/wiki/HERRAMIENTAS)
