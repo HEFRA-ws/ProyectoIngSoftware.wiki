@@ -26,3 +26,6 @@
 [Diagrama E-R](Diagrama-ER)
 
 [GCS en PDF](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/GCS.pdf)
+
+## Requerimientos
+[Requerimientos no funcionales](https://github.com/HEFRA-ws/ProyectoIngSoftware/wiki/Requerimientos-no-funcionales)
