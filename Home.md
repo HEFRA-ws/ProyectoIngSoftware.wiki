@@ -1,41 +1,29 @@
-# Contexto del Trabajo
-## problemática del proyecto
-En el entorno laboral, los accidentes e incidentes suelen registrarse de forma
-dispersa: reportes en papel, hojas de cálculo sueltas o mensajes informales.
-Esto genera pérdida de información, demoras en la investigación de causas y
-poca trazabilidad sobre las acciones correctivas. Cuando un evento no se
-documenta ni se le hace seguimiento adecuado, la empresa incumple obligaciones
-del Sistema de Gestión de Seguridad y Salud en el Trabajo (SG-SST) y, más
-importante, pierde la oportunidad de evitar que el hecho vuelva a ocurrir.
-## Relevancia
-Gestionar correctamente accidentes e incidentes es una exigencia legal para las
-empresas colombianas y un factor directo en la seguridad de los trabajadores.
-Contar con una plataforma centralizada permite reaccionar a tiempo, conservar
-evidencia, cumplir la normativa y usar los datos históricos para prevenir
-nuevos eventos.
-## Qué se realizará
-Se desarrollará una **aplicación web** para registrar, investigar y hacer
-seguimiento a accidentes e incidentes laborales. La plataforma cubre el ciclo
-completo del caso: desde el reporte inicial, pasando por la clasificación e
-investigación de causas, hasta la asignación de acciones correctivas y el
-cierre, manteniendo la trazabilidad en todo momento.
+# Vigía SST
 
-## A quién está dirigido
-El sistema conecta a cuatro tipos de usuario: Trabajador, Profesional SST, Coordinador , Administrador.
-## Funcionalidades relevantes
-- **Autenticación y autorización por roles**, para que cada usuario acceda solo a lo que le corresponde.
-- **Reporte de accidentes e incidentes** con personas involucradas y evidencia (imágenes y PDF).
-- **Clasificación del evento e investigación de causas** (inmediatas y básicas) por parte del profesional SST.
-- **Asignación y seguimiento de acciones correctivas** con responsable y fecha límite.
-- **Notificaciones** ante cambios importantes del caso.
-- **Tablero estadístico** para identificar tendencias de accidentalidad.
-- **Exportación del informe de investigación** en PDF.
-- **Trazabilidad completa** del estado del caso hasta su cierre.
+> **Versión final 1.0** · [🌐 App desplegada](https://vigia-sst-io46.onrender.com) (Render + MongoDB Atlas) · [Repositorio](https://github.com/HEFRA-ws/ProyectoIngSoftware) · [Guía de instalación](https://github.com/HEFRA-ws/ProyectoIngSoftware#gu%C3%ADa-de-instalaci%C3%B3n-en-un-computador-nuevo)
 
-##Grupo de Trabajo
+Aplicación web académica para registrar accidentes e incidentes laborales, verificar los eventos y elaborar un informe interno independiente del accidente.
 
-| Miembro| Codigo| Rol|Tareas |
-|---------------|--------|-------------|----------------|
-| Juan Esteban Aponte   | 2220241096|Backend Developer / Base de datos |Desarrollar la base de datos,generador de procesos|
-| Miguel Bonilla   | 2220241089| Backend Developer |Procesa las peticiones del servidor|
-| Nicolas Tovar   | 2220242028| Frontend Developer |Desarrollar la interfaz |
+## Problema y usuarios
+
+Centralizar la declaración inicial, la evidencia y la investigación para facilitar el seguimiento. Trabajador y profesional SST registran eventos. SST verifica e investiga y elabora informes de accidentes. Coordinador consulta; administrador dispone de permisos operativos, con la gestión de cuentas pendiente.
+
+## Documentación del proyecto
+
+- [Historias de usuario completas](Historias-de-usuario).
+- [Correcciones de la revisión del prototipo](Correcciones).
+- [Arquitectura y API](Arquitectura).
+- [Diagramas](Diagramas): clases, secuencias y entidad-relación.
+- [Calidad y pruebas](Calidad).
+- [Riesgos del software](Riesgos).
+- [Sprints](Sprints).
+- [Despliegue](Despliegue).
+- [Gestión de configuración](GCS).
+
+## Estado
+
+Versión 0.3: evento e informe separados, verificación SST, acciones correctivas con seguimiento y cierre condicionado. El informe es una propuesta interna del proyecto, no FURAT ni envío a ARL. Los incidentes mantienen investigación.
+
+Las observaciones docentes se recibieron durante la revisión del prototipo, sin entrega formal previa. Su alcance y las decisiones propuestas por el equipo están registrados en Correcciones.
+
+Repositorio: https://github.com/HEFRA-ws/ProyectoIngSoftware. Referencia inicial: https://github.com/JuanesBD/Avance-1-de-Proyecto/wiki.
