@@ -6,6 +6,7 @@ La integración es opcional. El código incluye el botón **Continuar con Google
 
 1. Entrar en [Google Cloud](https://console.cloud.google.com/auth/clients) con la cuenta responsable del proyecto y seleccionar o crear un proyecto.
 2. Configurar Google Auth Platform: nombre de la aplicación `Vigía SST`, correo de soporte y audiencia externa. Si se mantiene en pruebas, añadir los correos que van a probarla en la lista de usuarios de prueba. Completar los avisos o autorizaciones que Google solicite con la persona dueña de la cuenta.
+   En Información de la marca, indicar la página principal `https://vigia-sst-io46.onrender.com` y la privacidad `https://vigia-sst-io46.onrender.com/privacidad.html`. El aviso es público y describe el tratamiento real de los datos del prototipo. Publicar la app en Google y la verificación de marca son pasos distintos; atender los requisitos que muestre Google antes de afirmar que cualquier cuenta puede acceder.
 3. Crear un cliente OAuth de tipo **Aplicación web**. Añadir exactamente esta URI de redirección autorizada para Render:
 
    ```text
@@ -62,5 +63,7 @@ Los estados caducan en cinco minutos y se eliminan automáticamente mediante un 
 `test/google-auth.test.js` verifica el registro, el acceso posterior, los roles, la colisión con cuentas locales y los rechazos por estado, firma, audiencia, emisor, caducidad, nonce y correo no verificado. Sustituye las llamadas de red a Google por respuestas controladas y utiliza firmas RSA reales y la verificación criptográfica de la biblioteca oficial.
 
 Estas pruebas no equivalen a una autorización real con una cuenta de Google. La prueba final sobre Render debe realizarse después de configurar las credenciales: entrar por primera vez, comprobar el rol Trabajador, salir y volver a entrar sin duplicar la cuenta. No publicar el secreto ni capturas que lo contengan.
+
+El 22 de noviembre de 2026 se completó también una autorización real en un entorno local, con creación de cuenta Trabajador y reingreso posterior. La activación en la URL pública sigue pendiente de configurar las variables en la cuenta de Render responsable y de comprobar el despliegue. El estado de publicación de Google y sus requisitos deben revisarse antes de ofrecer el registro a cualquier cuenta externa.
 
 Referencias: [OpenID Connect de Google](https://developers.google.com/identity/openid-connect/openid-connect) y [flujo OAuth para aplicaciones web](https://developers.google.com/identity/protocols/oauth2/web-server).
