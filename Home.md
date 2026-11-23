@@ -32,4 +32,4 @@ Repositorio: https://github.com/HEFRA-ws/ProyectoIngSoftware. Referencia inicial
 
 [Enlaces y alcance de entrega](Entrega-Final) · [Diapositivas finales](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/Presentacion-Final-Vigia-SST.pptx) · [GCS en PDF fuera de la wiki](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/GCS.pdf).
 
-La revisión corregida ejecuta 44 pruebas locales. Los resultados manuales del equipo y sus límites se conservan en [Calidad](Calidad).
+La revisión ampliada ejecuta 65 pruebas locales; incluye la integración opcional con Google y sus pruebas aisladas. La activación real requiere configurar OAuth: [Google Auth](Google-Auth). Los resultados manuales del equipo y sus límites se conservan en [Calidad](Calidad).
