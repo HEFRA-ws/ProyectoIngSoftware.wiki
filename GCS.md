@@ -59,3 +59,7 @@ La versión 0.2 separa events de accidentReports. Al arrancar se renombra la col
 ## 11. Registro del estado
 
 El plan de sprints, las issues y el historial Git registran trabajo completado y pendiente. La memoria personal de estudio y las credenciales no forman parte del repositorio público.
+
+## Documento de entrega
+
+[PDF fuera de la wiki](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/GCS.pdf). El documento se conserva en el repositorio, según la instrucción del avance anterior.

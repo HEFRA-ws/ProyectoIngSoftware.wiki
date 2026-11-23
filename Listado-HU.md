@@ -1,4 +1,4 @@
-> Este listado conserva la base del primer avance. Para los criterios actualizados tras la revisión del prototipo, consulta [Historias de usuario v0.2](Historias-de-usuario), incluida HU13 para el informe independiente de accidente.
+> Este listado conserva la base del primer avance. Para los criterios actualizados tras la revisión del prototipo, consulta [Historias de usuario actuales](Historias-de-usuario), incluida HU13 para el informe independiente de accidente.
 
 # Listado de usuarios
 Historia | Descripción | Prioridad | Criterios de aceptación

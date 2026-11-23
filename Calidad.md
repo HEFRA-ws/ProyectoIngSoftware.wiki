@@ -10,7 +10,7 @@ Cumplir criterios de aceptación, validar entradas en servidor, aplicar permisos
 
 Ejecución: `pnpm test`. Archivo: `test/api.test.js`. Cada ejecución levanta una base MongoDB aislada y un servidor en un puerto temporal; no utiliza la base de la demostración ni la de Atlas.
 
-La suite contiene **41 casos de comprobación** agrupados en una prueba principal; Node Test Runner informa **42 pruebas** contando el grupo. GitHub Actions (`.github/workflows/quality.yml`) ejecuta `node --check` y `pnpm test` en cada push a `main` y en cada pull request.
+La suite contiene **43 casos de comprobación** agrupados en una prueba principal; Node Test Runner informa **44 pruebas** contando el grupo. GitHub Actions (`.github/workflows/quality.yml`) ejecuta `node --check` y `pnpm test` en cada push a `main` y en cada pull request.
 
 | Área | Evidencia |
 | --- | --- |
@@ -26,8 +26,8 @@ La suite contiene **41 casos de comprobación** agrupados en una prueba principa
 | Evidencia | Tamaño y cabecera, metadatos, descarga autorizada y bloqueo al coordinador |
 | Quejas y reclamos | Radicación con plazo de 15 días hábiles; cada solicitud visible solo para su autor y responsables; respuesta única por SST o administrador |
 | Acciones correctivas | Exigen evento verificado e investigado; solo SST asigna y actualiza; validan responsable, descripción y fecha límite; completar exige evidencia; historial propio de la acción |
-| Cierre del evento | Solo SST cierra; rechazo sin acciones o con acciones pendientes; un evento cerrado no admite investigación, acciones ni cambios de estado |
-| Datos de demostración | Precarga coherente con las reglas de la API, fechas no futuras, sin duplicados y sin sobrescribir cambios |
+| Cierre del evento | Solo SST cierra; rechazo sin acciones o con acciones pendientes; un evento cerrado no admite investigación, acciones, nuevos adjuntos ni cambios de estado; los accidentes requieren informe Emitido antes del cierre |
+| Datos de demostración | Precarga coherente con las reglas de la API, fechas no futuras, sin duplicados y sin sobrescribir cambios del usuario; reparación acotada de fecha en un ejemplo antiguo, con registro en historial |
 | Seguridad HTTP | Rechazo de solicitudes de otro origen |
 
 ## 2. Pruebas manuales sobre el producto desplegado
@@ -36,24 +36,32 @@ URL oficial probada: `https://vigia-sst-io46.onrender.com` (Render, región Virg
 
 | # | Caso | Pasos | Resultado esperado | Resultado | Evidencia |
 | --- | --- | --- | --- | --- | --- |
-| M1 | Salud del servicio | Abrir `/api/health` | Responde `{"status":"ok"}` | OK | [final-01](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-01-health.png) |
-| M2 | Login por rol | Iniciar sesión con distintas cuentas | Cada rol entra y ve su menú | OK (trabajador, trabajador2, coordinador y SST; administrador no se probó en esta ronda) | [final-05](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-05-aislamiento-trabajador2.png), [final-06](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-06-coordinador-lista.png) |
-| M3 | Credenciales erróneas | Contraseña incorrecta | Mensaje genérico, sin entrar | OK | [final-02](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-02-login-incorrecto.png) |
-| M4 | Registro de evento | Trabajador registra un accidente ficticio con una persona afectada | Se crea con código `SST-…` y estado Reportado | OK (`SST-843F4001AD`) | [final-04](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-04-evento-registrado.png) |
-| M5 | Aislamiento | `trabajador2` abre el listado de eventos | Solo aparecen sus propios eventos | OK (2 eventos propios; no ve los de otros trabajadores) | [final-05](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-05-aislamiento-trabajador2.png) |
-| M6 | Verificación e investigación | SST verifica como Leve y registra causas | Estado En investigación e historial actualizado | OK | [final-08](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-08-verificacion-investigacion.png) |
+| M1 | Salud del servicio | Abrir `/api/health` | Responde `{"status":"ok"}` | OK | [final-01](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-01-health.png) |
+| M2 | Login por rol | Iniciar sesión con distintas cuentas | Cada rol entra y ve su menú | OK (trabajador, trabajador2, coordinador y SST; administrador no se probó en esta ronda) | [final-05](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-05-aislamiento-trabajador2.png), [final-06](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-06-coordinador-lista.png) |
+| M3 | Credenciales erróneas | Contraseña incorrecta | Mensaje genérico, sin entrar | OK | [final-02](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-02-login-incorrecto.png) |
+| M4 | Registro de evento | Trabajador registra un accidente ficticio con una persona afectada | Se crea con código `SST-…` y estado Reportado | OK (`SST-843F4001AD`) | [final-04](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-04-evento-registrado.png) |
+| M5 | Aislamiento | `trabajador2` abre el listado de eventos | Solo aparecen sus propios eventos | OK (2 eventos propios; no ve los de otros trabajadores) | [final-05](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-05-aislamiento-trabajador2.png) |
+| M6 | Verificación e investigación | SST verifica como Leve y registra causas | Estado En investigación e historial actualizado | OK | [final-08](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-08-verificacion-investigacion.png) |
 | M7 | Informe SST | SST crea borrador y lo emite | Informe Emitido; el evento sigue abierto | No ejecutada en esta ronda; cubierta por pruebas automatizadas y visible en los informes precargados | — |
-| M8 | Acciones correctivas y cierre | SST asigna una acción, la completa con evidencia y cierra el evento | Evento Cerrado; ya no admite cambios | OK | [final-09](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-09-acciones-y-cierre.png) |
-| M9 | Permisos por rol | Coordinador intenta registrar un evento | La API lo rechaza | OK ("El coordinador tiene acceso de consulta", versión previa al PR #12) | [final-07](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-07-coordinador-bloqueado.png) |
+| M8 | Acciones correctivas y cierre | SST asigna una acción, la completa con evidencia y cierra el evento | Evento Cerrado; ya no admite cambios | OK | [final-09](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-09-acciones-y-cierre.png) |
+| M9 | Permisos por rol | Coordinador intenta registrar un evento | La API lo rechaza | OK ("El coordinador tiene acceso de consulta", versión previa al PR #12) | [final-07](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-07-coordinador-bloqueado.png) |
 | M10 | Evidencia | Adjuntar un PNG o PDF de menos de 2 MB y descargarlo | Se lista y se descarga | No ejecutada en esta ronda; cubierta por pruebas automatizadas | — |
 | M11 | Quejas y reclamos | Trabajador radica; SST responde | Plazo visible y respuesta registrada | No ejecutada en esta ronda; cubierta por pruebas automatizadas y datos precargados | — |
-| M12 | Persistencia en Atlas | Registrar un evento, redesplegar el servicio en Render y volver a entrar | Los datos creados siguen disponibles | OK (`SST-843F4001AD` registrado a las 19:00 sigue disponible tras el redespliegue de las 19:49) | [final-06](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-06-coordinador-lista.png), [final-10](https://raw.githubusercontent.com/HEFRA-ws/ProyectoIngSoftware/main/docs/imagenes/final-10-persistencia.png) |
+| M12 | Persistencia en Atlas | Registrar un evento, redesplegar el servicio en Render y volver a entrar | Los datos creados siguen disponibles | OK (`SST-843F4001AD` registrado a las 19:00 sigue disponible tras el redespliegue de las 19:49) | [final-06](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-06-coordinador-lista.png), [final-10](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-10-persistencia.png) |
 | M13 | Cookie segura | Revisar la cookie `session` en las herramientas del navegador | Marcada `HttpOnly` y `Secure` | No ejecutada en esta ronda; `HttpOnly` cubierta por pruebas automatizadas | — |
 | M14 | Cierre de sesión | Salir y volver a entrar con otro rol | Vuelve a pedir inicio de sesión | OK | — |
 
 Capturas de evidencia: `docs/imagenes/` (prefijo `final-`).
 
+## Revisión final del 22 de noviembre de 2026
+
+Se ejecutaron 44 pruebas locales sobre MongoDB aislado. La regresión del cierre comprueba el rechazo sin informe, con borrador y la aceptación con informe Emitido. Otra comprobación impide adjuntar después del cierre. La precarga no inventa verificación para el ejemplo antiguo y repara su fecha automática incoherente con historial, sin reescribir verificaciones personalizadas. Estas comprobaciones no sustituyen la verificación del commit desplegado.
+
 ## Defectos y regresión
+
+Revisión visual local final: el contador «En investigación» excluye los eventos Cerrados; en un ejemplo con diez eventos y dos cerrados muestra tres investigaciones abiertas. El detalle de un caso cerrado muestra la investigación en consulta, sin formulario de edición. Evidencias: [resumen local](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-13-resumen-local.png), [caso cerrado local](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-12-cierre-informe-local.png) y [listado local](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/imagenes/final-11-listado-local.png). Estas capturas no se atribuyen al despliegue de Render.
+
+Se comprobó también la instalación de dependencias en un directorio nuevo con `pnpm install --frozen-lockfile --ignore-scripts`, usando Node.js 24 y pnpm 11.25.0. La instalación completó 114 paquetes sin modificar el lockfile. Esta comprobación no equivale a probar todos los sistemas operativos desde cero.
 
 Issue #1: carga de evidencia del coordinador bloqueada en API y cubierta por regresión. Se conservan las pruebas negativas al añadir el informe independiente, las acciones correctivas y las quejas.
 

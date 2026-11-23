@@ -5,7 +5,7 @@ según el atributo de calidad al que responden.
 
 | ID | Requerimiento | Atributo de calidad | Prioridad |
 |------|---------------|---------------------|-----------|
-| RNF01 | El acceso al sistema debe realizarse mediante autenticación con correo y contraseña, y las contraseñas deben almacenarse cifradas. | Seguridad | Alta |
+| RNF01 | El acceso al sistema debe realizarse mediante autenticación con correo y contraseña, y las contraseñas deben almacenarse como hashes con sal. | Seguridad | Alta |
 | RNF02 | El sistema debe restringir cada función según el rol del usuario (Trabajador, Profesional SST, Coordinador, Administrador). | Seguridad | Alta |
 | RNF03 | El sistema debe conservar la trazabilidad de los cambios de estado de cada evento para fines de auditoría. | Seguridad / Auditabilidad | Alta |
 | RNF04 | Las páginas principales deben cargar en menos de 3 segundos bajo condiciones normales de operación. | Rendimiento (Eficiencia) | Alta |
@@ -16,3 +16,6 @@ según el atributo de calidad al que responden.
 | RNF09 | El código debe organizarse en módulos separados (autenticación, reportes, investigación) para facilitar el mantenimiento. | Mantenibilidad | Media |
 | RNF10 | El sistema debe ser compatible con los navegadores web modernos (Chrome, Firefox, Edge). | Compatibilidad / Portabilidad | Media |
 | RNF11 | El sistema debe soportar al menos 50 usuarios concurrentes sin degradar el rendimiento. | Escalabilidad | Baja |
+## Estado de verificación
+
+Estos son requisitos y objetivos, no resultados garantizados. Autenticación, permisos, aislamiento y validación de archivos cuentan con pruebas automatizadas. Se han realizado recorridos visuales en navegador. No se han medido exhaustivamente RNF04 (3 segundos), RNF05 (99 %), RNF10 (todos los navegadores) ni RNF11 (50 usuarios). Render puede suspender el servicio gratuito por inactividad. Véase [Calidad](Calidad) para la evidencia y los límites actuales.

@@ -39,3 +39,7 @@
 
 
 [Acceso al sistema](https://github.com/HEFRA-ws/ProyectoIngSoftware/wiki/Acceso-al-Sistema)
+## Entrega final
+[Entrega final](Entrega-Final)
+[Diapositivas](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/Presentacion-Final-Vigia-SST.pptx)
+[GCS en PDF](https://github.com/HEFRA-ws/ProyectoIngSoftware/blob/main/docs/GCS.pdf)
