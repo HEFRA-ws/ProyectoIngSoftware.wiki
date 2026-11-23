@@ -1,3 +1,5 @@
+**[🌐 App desplegada](https://vigia-sst-io46.onrender.com)** · **[Repositorio](https://github.com/HEFRA-ws/ProyectoIngSoftware)**
+
 ## Vigía SST
 [[Home]]
 [[Arquitectura]]
@@ -7,6 +9,7 @@
 [[Riesgos]]
 [[Sprints]]
 [[Despliegue]]
+[Gestión de configuración](GCS)
 
 
 ## Diseño
@@ -18,6 +21,7 @@
 
 ## Listado HU
 [Historias de Usuario](Historias-de-usuario)
+[HU13](HU13) · [HU14](HU14)
 
 
 
